@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grace Aiyedun | Tech Portfolio</title>
+<meta name="description" content="Tech portfolio of Grace Aiyedun: engineering software in MATLAB and Python, and a path into AI and full-stack development.">
+<style>
+  :root {
+    --bg: #0f1420;
+    --panel: #171e2e;
+    --line: #26304a;
+    --text: #e8ecf4;
+    --muted: #9aa5bd;
+    --accent: #5eead4;
+    --accent2: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,20,32,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+  nav .logo { font-weight: 700; letter-spacing: .5px; }
+  nav .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 20px; font-size: .92rem; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+
+  header { padding: 90px 0 70px; }
+  .tag {
+    display: inline-block; font-size: .8rem; font-family: ui-monospace, Menlo, monospace;
+    color: var(--accent); border: 1px solid var(--accent);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 22px;
+  }
+  h1 { font-size: clamp(2.1rem, 6vw, 3.3rem); line-height: 1.15; margin-bottom: 18px; }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header p { color: var(--muted); font-size: 1.1rem; max-width: 620px; }
+  .btns { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: .95rem;
+    border: 1px solid var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: #0b1220; }
+  .btn:hover { text-decoration: none; opacity: .88; }
+
+  section { padding: 60px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.6rem; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 32px; }
+
+  .story p { margin-bottom: 14px; max-width: 700px; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px; display: flex; flex-direction: column;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .card .lang {
+    font-family: ui-monospace, Menlo, monospace; font-size: .75rem;
+    color: var(--accent2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: .95rem; flex-grow: 1; }
+  .card .shot {
+    margin: 14px 0 4px; border-radius: 8px; border: 1px dashed var(--line);
+    min-height: 0; overflow: hidden;
+  }
+  .card .shot img { width: 100%; display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .chip {
+    font-size: .75rem; padding: 3px 9px; border-radius: 999px;
+    background: #1f2840; color: var(--muted); border: 1px solid var(--line);
+  }
+  .card p.caption { font-size: .8rem; flex-grow: 0; margin-top: 4px; font-style: italic; }
+  .codelink { margin-top: 14px; font-size: .9rem; font-weight: 600; align-self: flex-start; }
+  .status { font-size: .78rem; color: #fbbf24; margin-top: 10px; }
+  .card.wide { grid-column: 1 / -1; }
+
+  .skills { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .skill { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .skill h4 { font-size: .95rem; margin-bottom: 6px; color: var(--accent); }
+  .skill p { color: var(--muted); font-size: .9rem; }
+
+  .certs { list-style: none; }
+  .certs li {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .certs li span { color: var(--muted); font-size: .9rem; }
+
+  .next {
+    background: linear-gradient(135deg, rgba(94,234,212,.08), rgba(167,139,250,.10));
+    border: 1px solid var(--line); border-radius: 14px; padding: 30px;
+  }
+  .next p { margin-bottom: 12px; }
+  .next ul { margin: 10px 0 0 20px; color: var(--muted); }
+  .next li { margin-bottom: 6px; }
+
+  .contact { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  footer { padding: 30px 0 50px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+
+  @media (max-width: 600px) {
+    nav ul { gap: 14px; font-size: .85rem; }
+    nav ul li.hide-sm { display: none; }
+    header { padding: 60px 0 50px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Grace<span>.</span>dev</div>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li><a href="#next">Next</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="tag">// engineer who codes</div>
+    <h1>Hi, I'm Grace.<br>I turn engineering problems into <span class="grad">working software.</span></h1>
+    <p>I build tools in MATLAB and Python that solve real physics: heat loss, thermodynamics, material choice. Next, I'm learning to build intelligent apps that run on the web, with AI and full-stack development.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="https://github.com/grace-aiyedun" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section class="story">
+  <div class="wrap">
+    <h2>How I started</h2>
+    <p class="sub">The short version.</p>
+    <p>My first program answered one engineering question: <strong>how much heat does steam lose as it travels down a pipe?</strong></p>
+    <p>To find out, I built an app. Since then, every project I take on starts the same way, with a real problem and a tool I build to solve it.</p>
+    <p>My tools work, but they run on one machine and follow rules I wrote by hand. I want to build things that <strong>learn from data, live on the web, and reach real users</strong>.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Things I've built and led.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="lang">MATLAB · Python</div>
+        <h3>Steam Pipe Temperature App</h3>
+        <p>A desktop app that predicts how steam cools as it flows through an insulated pipe. It solves the governing equation with the 4th-order Runge-Kutta method, then checks itself against the exact analytical solution, plotting both and reporting the maximum error. Version 2 adds input validation with clear error messages, so the app guides the user instead of crashing. I also ported the model to Python, where it gives the same results.</p>
+        <div class="shot"><a href="steam-app.png" target="_blank" rel="noopener"><img src="steam-app.png" alt="Python plot: RK4 profile matching the exact solution along a 30 m pipe"></a></div>
+        <p class="caption">Same model verified in Python: RK4 vs exact solution (max error 1.0×10⁻⁶ °C).</p>
+        <div class="chips">
+          <span class="chip">MATLAB</span><span class="chip">Python</span><span class="chip">GUI design</span><span class="chip">RK4 ODE solver</span><span class="chip">Verification</span><span class="chip">Heat transfer</span>
+        </div>
+        <a class="codelink" href="https://github.com/grace-aiyedun/steam-pipe-rk4" target="_blank" rel="noopener">View code →</a>
+      </div>
+
+      <div class="card">
+        <div class="lang">Python · Full-stack</div>
+        <h3>AGTDynamics ThermoCalc</h3>
+        <p>A web-based thermodynamics calculator. The Python engine handles five processes (constant volume, constant pressure, isothermal, adiabatic and polytropic) for air and methane, and uses CoolProp for steam, including wet steam. A FastAPI backend serves the results to an HTML/CSS/JavaScript front end, which draws P–V and T–S diagrams with Plotly. I built the Python backend, led the group, did the research and presented it.</p>
+        <div class="shot"><a href="thermocalc.png" target="_blank" rel="noopener"><img src="thermocalc.png" alt="ThermoCalc showing P–V and T–S diagrams for an adiabatic steam expansion"></a></div>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">CoolProp</span><span class="chip">HTML/CSS/JS</span><span class="chip">Plotly</span><span class="chip">Team lead</span>
+        </div>
+        <a class="codelink" href="https://github.com/grace-aiyedun/thermocalc" target="_blank" rel="noopener">View code →</a>
+      </div>
+
+      <div class="card">
+        <div class="lang">MATLAB · Team project</div>
+        <h3>Numerical Methods Team Project</h3>
+        <p>I led a team MATLAB project applying numerical methods to engineering problems. The work earned recognition and MathWorks gifts.</p>
+        <div class="chips">
+          <span class="chip">MATLAB</span><span class="chip">Numerical methods</span><span class="chip">Team lead</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="lang">Python</div>
+        <h3>Materials Selection System</h3>
+        <p>A terminal program that helps engineers pick a suitable material for an application, based on its properties.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">CLI</span><span class="chip">Materials engineering</span>
+        </div>
+        <div class="status">● In progress</div>
+      </div>
+
+      <div class="card wide">
+        <div class="lang">Embedded systems · Hackathon</div>
+        <h3>Sentinel: Fake Drug Detector</h3>
+        <p>I led Team Sentinel, a 3-person team, at the IEEE OAU Student Branch Embedded Systems Hackathon (SPAC '26). We designed a device to help detect fake drugs, a serious problem in Nigeria. Our entry made it past the first round.</p>
+        <div class="chips">
+          <span class="chip">Embedded systems</span><span class="chip">Team lead</span><span class="chip">Hackathon</span><span class="chip">Social impact</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">What I work with.</p>
+    <div class="skills">
+      <div class="skill"><h4>MATLAB</h4><p>Mathematical computation, numerical analysis and engineering problem-solving</p></div>
+      <div class="skill"><h4>Python</h4><p>Basic programming and data visualisation using Matplotlib</p></div>
+      <div class="skill"><h4>Microsoft Excel</h4><p>Data organisation, calculations and technical data analysis</p></div>
+      <div class="skill"><h4>Leadership</h4><p>Led three technical teams from idea to delivery</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <h2>Certificates</h2>
+    <p class="sub">Learning I've completed.</p>
+    <ul class="certs">
+      <li><strong>Artificial Intelligence</strong> <span>IBM SkillsBuild</span></li>
+      <li><strong>Data Visualization with Python</strong> <span>DataCamp</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <div class="next">
+      <h2>What's next: AI &amp; full-stack</h2>
+      <p>I've shown I can teach myself, lead teams, and finish what I build. Now I want to go further, with:</p>
+      <ul>
+        <li>web apps that anyone can use, not just tools on my laptop</li>
+        <li>AI models that learn from data instead of following only rules I wrote by hand</li>
+        <li>my engineering tools turned into complete, intelligent products</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">Let's talk.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:abiodungrace247@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/grace-abiodun-ay4093" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/grace-aiyedun" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Abiodun Grace Aiyedun · Built by hand, hosted on GitHub Pages</div>
+</footer>
+
+</body>
+</html>
